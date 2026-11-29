@@ -1,6 +1,17 @@
 import {initChapterPlayer} from './chapter-player.mjs';
 import {saveProgress,restoreProgress} from './learning.mjs';
 import {connectTranscriptPlayer} from './transcript-player.mjs';
+// Keep the Rigual AI Lab footer link visible on already-generated pages.
+// Once the static HTML is rebuilt, the existence check prevents duplicates.
+const projectFooter=document.querySelector('.footer-links');
+if(projectFooter && !projectFooter.querySelector('a[href="https://rigualailab.pages.dev/"]')){
+ const projectLink=document.createElement('a');
+ projectLink.href='https://rigualailab.pages.dev/';
+ projectLink.target='_blank';
+ projectLink.rel='noopener noreferrer';
+ projectLink.textContent='Rigual AI Lab';
+ projectFooter.append(projectLink);
+}
 const dataElement=document.getElementById('unit-data');
 const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
 if(dataElement){
